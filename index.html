@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Vision - AI Powered Image Recognition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: #2563eb;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border: 2px solid white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #2563eb;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23334155" width="1200" height="600"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 12rem 2rem 8rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+            color: #e5e7eb;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Solution Cards */
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .solution-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .icon-blue { background: #dbeafe; color: #2563eb; }
+        .icon-green { background: #dcfce7; color: #16a34a; }
+        .icon-purple { background: #f3e8ff; color: #9333ea; }
+        .icon-orange { background: #fed7aa; color: #ea580c; }
+
+        .solution-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .solution-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Industries Section */
+        .bg-gray {
+            background: #f9fafb;
+        }
+
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .industry-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .industry-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .industry-image {
+            width: 100%;
+            height: 200px;
+            background: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .industry-content {
+            padding: 1.5rem;
+        }
+
+        .industry-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .industry-icon {
+            background: #dbeafe;
+            color: #2563eb;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            text-align: center;
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: #2563eb;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        /* Use Cases Section */
+        .use-case {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+
+        .use-case:nth-child(even) {
+            direction: rtl;
+        }
+
+        .use-case:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .use-case-image {
+            width: 100%;
+            height: 350px;
+            background: #cbd5e1;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .use-case-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .use-case-icon {
+            background: #dbeafe;
+            color: #2563eb;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: #9ca3af;
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-about {
+            color: #d1d5db;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: white;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #2563eb;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: #9ca3af;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #2563eb;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .team-photo {
+            width: 100%;
+            height: 280px;
+            background: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .team-info {
+            padding: 1.5rem;
+        }
+
+        .team-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-info .role {
+            color: #2563eb;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .team-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Values Cards */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            background: #f9fafb;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            background: #dbeafe;
+            color: #2563eb;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+
+        .value-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Demo Form */
+        .demo-section {
+            background: #f9fafb;
+        }
+
+        .demo-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .demo-form {
+            padding: 3rem;
+        }
+
+        .demo-form h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .demo-info {
+            background: #2563eb;
+            color: white;
+            padding: 3rem;
+        }
+
+        .demo-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .demo-feature {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .demo-feature-icon {
+            background: rgba(255,255,255,0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .demo-feature-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-feature-content p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .use-case {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .demo-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">👁</div>
+                AI Vision
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#demo">Request Demo</a></li>
+                <li><a href="#demo" class="btn-primary">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>AI Powered Image Recognition for Industrial and Logistics Operations</h1>
+            <p>Capture plate numbers and truck weights automatically with our advanced AI camera systems. Transform your operations with real-time monitoring and intelligent data analysis.</p>
+            <div class="hero-buttons">
+                <a href="#demo" class="btn-primary">Request Demo</a>
+                <a href="#solution" class="btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution">
+        <div class="container">
+            <h2 class="section-title">Our AI Vision Solution</h2>
+            <p class="section-subtitle">Our four-step process transforms raw camera footage into actionable business intelligence</p>
+            
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <div class="icon-box icon-blue">📹</div>
+                    <h3>Capture</h3>
+                    <p>We set up a camera to record your environment in real time.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="icon-box icon-green">⚙️</div>
+                    <h3>Process</h3>
+                    <p>Every frame is analyzed by our AI vision models that transform raw footage into structured, searchable data.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="icon-box icon-purple">🔍</div>
+                    <h3>Explore</h3>
+                    <p>Access all your data in our AI Vision platform, where you can search, analyze, and act on what matters most.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="icon-box icon-orange">⚡</div>
+                    <h3>Act</h3>
+                    <p>Make informed decisions based on real-time insights and automated alerts from your AI vision system.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section class="bg-gray">
+        <div class="container">
+            <h2 class="section-title">Industries We Serve</h2>
+            <p class="section-subtitle">Specialized AI vision solutions tailored for your industry's unique challenges</p>
+            
+            <div class="industries-grid">
+                <div class="industry-card">
+                    <div class="industry-image">🏗️</div>
+                    <div class="industry-content">
+                        <div class="industry-title">
+                            <div class="industry-icon">🏗️</div>
+                            <span>Construction Sites</span>
+                        </div>
+                        <p>Monitor vehicle access, track equipment, and ensure safety compliance with automated plate recognition and weight monitoring for construction site management.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-image">🚛</div>
+                    <div class="industry-content">
+                        <div class="industry-title">
+                            <div class="industry-icon">📦</div>
+                            <span>Logistics Warehouse</span>
+                        </div>
+                        <p>Optimize warehouse operations with intelligent vehicle tracking, automated weight verification, and streamlined loading dock management for efficient logistics operations.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-image">⚓</div>
+                    <div class="industry-content">
+                        <div class="industry-title">
+                            <div class="industry-icon">🚢</div>
+                            <span>Ports</span>
+                        </div>
+                        <p>Streamline port operations with real-time truck weight measurement and automated license plate detection for efficient cargo handling and maritime logistics management.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-image">🏭</div>
+                    <div class="industry-content">
+                        <div class="industry-title">
+                            <div class="industry-icon">⚙️</div>
+                            <span>Manufacturing Plants</span>
+                        </div>
+                        <p>Enhance manufacturing operations with intelligent vehicle recognition, automated weight verification, and comprehensive safety monitoring systems for industrial facilities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Why Choose AI Vision</h2>
+            <p class="section-subtitle">Transform your operations with these key benefits</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">👁️</div>
+                    <h3>Gain Full Visibility</h3>
+                    <p>Get complete oversight on vehicle flows across all your sites with real-time monitoring and comprehensive tracking.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔔</div>
+                    <h3>Get Alerts</h3>
+                    <p>Receive instant notifications for unauthorized access, vehicle watchlist matches, and security breaches.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛡️</div>
+                    <h3>Reduce Theft</h3>
+                    <p>Protect your assets with automated surveillance and immediate alerts for suspicious activities.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⏱️</div>
+                    <h3>Cut Delays</h3>
+                    <p>Streamline operations and eliminate bottlenecks with efficient vehicle flow management and automated processes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="bg-gray">
+        <div class="container">
+            <h2 class="section-title">Use Cases</h2>
+            <p class="section-subtitle">Real-world applications of our AI vision technology</p>
+            
+            <div class="use-case">
+                <div class="use-case-image">🏗️</div>
+                <div class="use-case-content">
+                    <h3>
+                        <div class="use-case-icon">🚛</div>
+                        Automated Fleet Activity for Construction Sites
+                    </h3>
+                    <p>Our AI records every entry and exit, so your team no longer needs to maintain manual logs. With a few clicks, you can search for a specific plate number, filter by date, or review vehicle history. Log in from any device and instantly access a live dashboard of all vehicle activity across your sites.</p>
+                </div>
+            </div>
+
+            <div class="use-case">
+                <div class="use-case-image">⚖️</div>
+                <div class="use-case-content">
+                    <h3>
+                        <div class="use-case-icon">📊</div>
+                        Automated Weight Measurement Reading
+                    </h3>
+                    <p>We capture weight measurement visible to your camera. We process the expected loads and automate comparison calculation, ensuring you receive what your expected loads were.</p>
+                </div>
+            </div>
+
+            <div class="use-case">
+                <div class="use-case-image">👷</div>
+                <div class="use-case-content">
+                    <h3>
+                        <div class="use-case-icon">🛡️</div>
+                        Safety & Compliance Monitoring
+                    </h3>
+                    <p>Detect missing helmets, vests, and other safety breaches automatically. Ensure your workforce maintains proper safety standards with real-time monitoring and instant alerts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Your Operations?</h2>
+            <p>See how our AI vision technology can streamline your processes and improve efficiency. Get a personalized demo tailored to your specific needs.</p>
+            <div class="cta-buttons">
+                <a href="#demo" class="btn-secondary">Request Demo</a>
+                <a href="#about" class="btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About AI Vision</h2>
+            <p class="section-subtitle" style="max-width: 800px; margin: 0 auto 3rem;">We're shaping the future of industrial monitoring with advanced AI vision, helping businesses transform their operations for construction and logistics.</p>
+            
+            <div style="max-width: 900px; margin: 0 auto;">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Our Mission</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-bottom: 4rem;">
+                    <div>
+                        <p style="line-height: 1.8; color: #666;">At AI Vision, we believe that intelligent automation drives AI to provide AI-powered monitoring in every business. Our mission is to democratize AI to provide unparalleled transparency, security, and efficiency in operations worldwide.</p>
+                        <p style="line-height: 1.8; color: #666; margin-top: 1rem;">We are committed to helping our clients improve operational efficiency, enhance security, and make data-driven decisions through our cutting-edge AI vision platform.</p>
+                    </div>
+                    <div style="background: #cbd5e1; height: 250px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 4rem;">📊</div>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; font-size: 2rem; margin-bottom: 1rem;">Our Values</h3>
+            <p class="section-subtitle">The principles that guide everything we do</p>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">💡</div>
+                    <h3>Innovation</h3>
+                    <p>We continuously push the boundaries of AI vision technology to deliver cutting-edge solutions.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h3>Reliability</h3>
+                    <p>Our systems are built for 24/7 reliability with industry-leading accuracy and uptime.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Partnership</h3>
+                    <p>We work closely together to ensure the highest quality deliverables and customer success.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">⭐</div>
+                    <h3>Excellence</h3>
+                    <p>We are committed to delivering the highest quality services and customer experience.</p>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; font-size: 2rem; margin: 5rem 0 1rem;">Meet Our Team</h3>
+            <p class="section-subtitle">The dynamic talented AI vision specialists behind your success</p>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-photo">👩</div>
+                    <div class="team-info">
+                        <h3>Sarah Johnson</h3>
+                        <div class="role">CEO & Co-Founder</div>
+                        <p>Ten years of tech and emerging data technology</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-photo">👨</div>
+                    <div class="team-info">
+                        <h3>Michael Chen</h3>
+                        <div class="role">CTO</div>
+                        <p>Former Google AI researcher with 12+ years experience</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-photo">👩</div>
+                    <div class="team-info">
+                        <h3>Emily Rodriguez</h3>
+                        <div class="role">Head of Operations</div>
+                        <p>Expert in industrial logistics with extensive client success</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Request Section -->
+    <section id="demo" class="demo-section">
+        <div class="container">
+            <h2 class="section-title">Request Your Demo</h2>
+            <p class="section-subtitle">See how AI Vision can transform your operations. Get a personalized demonstration of our plate recognition and weight measurement technology.</p>
+            
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 900px; margin: 0 auto;">
+                    <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                        <div style="background: #dbeafe; color: #2563eb; width: 50px; height: 50px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem;">🎥</div>
+                        <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">Live Demo</h4>
+                        <p style="font-size: 0.85rem; color: #666;">See our AI vision in action with real-time plate recognition and weight measurement</p>
+                    </div>
+                    <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                        <div style="background: #dbeafe; color: #2563eb; width: 50px; height: 50px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem;">⚙️</div>
+                        <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">Custom Configuration</h4>
+                        <p style="font-size: 0.85rem; color: #666;">Learn how our solution can be tailored to your specific operational requirements</p>
+                    </div>
+                    <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                        <div style="background: #dbeafe; color: #2563eb; width: 50px; height: 50px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem;">📊</div>
+                        <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">ROI Analysis</h4>
+                        <p style="font-size: 0.85rem; color: #666;">Understand the potential cost savings and efficiency gains for your business</p>
+                    </div>
+                    <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                        <div style="background: #dbeafe; color: #2563eb; width: 50px; height: 50px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem;">👨‍💼</div>
+                        <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">Expert Consultation</h4>
+                        <p style="font-size: 0.85rem; color: #666;">Get personalized recommendations from our AI vision specialists</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="demo-container">
+                <div class="demo-form">
+                    <h2>Get Your Personalized Demo</h2>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name *</label>
+                                <input type="text" placeholder="John" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name *</label>
+                                <input type="text" placeholder="Smith" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Business Email *</label>
+                            <input type="email" placeholder="john.smith@company.com" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Company Name *</label>
+                                <input type="text" placeholder="Your Company" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" placeholder="+1 (555) 123-4567">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Industry *</label>
+                                <select required>
+                                    <option value="">Select Industry</option>
+                                    <option>Construction</option>
+                                    <option>Logistics & Warehousing</option>
+                                    <option>Ports & Maritime</option>
+                                    <option>Manufacturing</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Company Size</label>
+                                <select>
+                                    <option value="">Select Size</option>
+                                    <option>1-10 employees</option>
+                                    <option>11-50 employees</option>
+                                    <option>51-200 employees</option>
+                                    <option>201-500 employees</option>
+                                    <option>500+ employees</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Implementation Timeline</label>
+                            <select>
+                                <option value="">Select Timeline</option>
+                                <option>Immediate (0-1 month)</option>
+                                <option>Short-term (1-3 months)</option>
+                                <option>Mid-term (3-6 months)</option>
+                                <option>Long-term (6+ months)</option>
+                                <option>Just exploring</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Tell us about your needs</label>
+                            <textarea placeholder="Describe your current challenges and what you'd like to see in the demo..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Request Demo</button>
+                        
+                        <p style="font-size: 0.8rem; color: #666; margin-top: 1rem; text-align: center;">By submitting this form, you agree to our <a href="#" style="color: #2563eb;">Privacy Policy</a> and <a href="#" style="color: #2563eb;">Terms of Service</a>.</p>
+                    </form>
+                </div>
+                
+                <div class="demo-info">
+                    <h3>What to Expect</h3>
+                    
+                    <div class="demo-feature">
+                        <div class="demo-feature-icon">⏱️</div>
+                        <div class="demo-feature-content">
+                            <h4>30-Minute Demo</h4>
+                            <p>Comprehensive walkthrough of our AI vision platform</p>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-feature">
+                        <div class="demo-feature-icon">🎯</div>
+                        <div class="demo-feature-content">
+                            <h4>Live Examples</h4>
+                            <p>See real plate recognition and weight measurement in action</p>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-feature">
+                        <div class="demo-feature-icon">💬</div>
+                        <div class="demo-feature-content">
+                            <h4>Q&A Session</h4>
+                            <p>Get answers to your specific questions and concerns</p>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-feature">
+                        <div class="demo-feature-icon">📋</div>
+                        <div class="demo-feature-content">
+                            <h4>Custom Proposal</h4>
+                            <p>Receive a tailored solution proposal for your business</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+                        <p style="font-size: 0.9rem; opacity: 0.9;">✓ Your information is secure and will never be shared with third parties.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section 2 -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Work With Us?</h2>
+            <p>Join hundreds of companies that trust AI Vision for their monitoring and analytics needs. Let's discuss how we can help transform your operations.</p>
+            <div class="cta-buttons">
+                <a href="#demo" class="btn-secondary">Request Demo</a>
+                <a href="mailto:contact@aivision.com" class="btn-secondary">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <div class="logo-icon">👁</div>
+                    AI Vision
+                </div>
+                <p>Advanced AI vision technology for real-time monitoring and data analysis in construction sites and ports.</p>
+                <div class="social-links">
+                    <a href="#">in</a>
+                    <a href="#">𝕏</a>
+                    <a href="#">f</a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Solutions</h4>
+                <ul>
+                    <li><a href="#">Construction Sites</a></li>
+                    <li><a href="#">Ports & Logistics</a></li>
+                    <li><a href="#demo">Request Demo</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 AI Vision. All rights reserved. | <a href="#" style="color: #9ca3af;">Privacy Policy</a> | <a href="#" style="color: #9ca3af;">Terms of Service</a> | <a href="#" style="color: #9ca3af;">Website Builder</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your interest! We will contact you shortly to schedule your demo.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
